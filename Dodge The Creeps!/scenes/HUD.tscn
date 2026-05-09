@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://clytfbkxn2md5"]
+
+[ext_resource type="Script" uid="uid://dgkribj8s2mf2" path="res://scripts/HUD.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1636314848]
+script = ExtResource("1")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=2071870114]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="." unique_id=1000116588]
+anchors_preset = -1
+anchor_left = 0.09200001
+anchor_top = 0.26200002
+anchor_right = 0.9250001
+anchor_bottom = 0.41500002
+offset_left = -0.16000366
+offset_top = -14.640015
+offset_right = -3.0517578e-05
+offset_bottom = 0.19998169
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.1, 0.3, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 38
+text = "Dodge the Creeps!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="." unique_id=815818805]
+anchors_preset = -1
+anchor_left = 0.32900003
+anchor_top = 0.56100005
+anchor_right = 0.66200006
+anchor_bottom = 0.629
+offset_left = 0.07998657
+offset_top = 0.079956055
+offset_right = 0.23995972
+offset_bottom = 1.1199951
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "Start Game"
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=1407349938]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
